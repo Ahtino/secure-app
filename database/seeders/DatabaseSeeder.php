@@ -12,10 +12,10 @@ class DatabaseSeeder extends Seeder
     {
         // Fictional test account for the classroom demo
         User::updateOrCreate(
-            ['email' => 'demo@example.test'],
+            ['email' => 'demo@example.com'],
             [
                 'name' => 'Demo User',
-                'password' => Hash::make('Demo-Pass-2026!'), // stored hashed (bcrypt)
+                'password' => Hash::make('demopass1234'), // stored hashed (bcrypt)
             ]
         );
     }

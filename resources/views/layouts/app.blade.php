@@ -4,58 +4,47 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Home') - {{ config('app.name') }}</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        body { background:#f2f5fa; }
-        .navbar-custom { background:#0a1930; }
-        .hero { background:linear-gradient(135deg,#0a1930,#16397a); color:#fff; border-radius:12px; }
-        .feature-card { border:0; border-top:4px solid #16397a; transition:transform .15s; }
-        .feature-card:hover { transform:translateY(-3px); }
-        footer { background:#0a1930; color:#9db0d0; }
-        #strengthBar { height:12px; transition:width .2s; }
-    </style>
+    <title>@yield('title', 'Dashboard') | {{ config('app.name') }}</title>
+    <link href="{{ asset('security-tools.css') }}" rel="stylesheet">
 </head>
-<body class="d-flex flex-column min-vh-100">
-
-<nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
-    <div class="container">
-        <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('dashboard') }}">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="#4da3ff"><path d="M12 1 3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5l-9-4zm-1 15-4-4 1.4-1.4L11 13.2l5.6-5.6L18 9l-7 7z"/></svg>
-            {{ config('app.name') }}
-        </a>
-        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
-        <div class="collapse navbar-collapse" id="nav">
-            <ul class="navbar-nav ms-auto align-items-lg-center">
-                <li class="nav-item"><a class="nav-link" href="{{ route('dashboard') }}">Dashboard</a></li>
-                <li class="nav-item"><a class="nav-link" href="{{ route('phishing.index') }}">Phishing Checker</a></li>
-                <li class="nav-item"><a class="nav-link" href="{{ route('password.index') }}">Password Checker</a></li>
-                <li class="nav-item"><a class="nav-link" href="{{ route('login') }}">Brute-Force Demo</a></li>
-                @auth
-                <li class="nav-item">
-                    <form method="POST" action="{{ route('logout') }}" class="ms-lg-3">
-                        @csrf
-                        <button class="btn btn-sm btn-outline-light">Logout ({{ Auth::user()->name }})</button>
-                    </form>
-                </li>
-                @endauth
-            </ul>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="shell site-header-inner">
+            <a class="brand" href="{{ route('dashboard') }}">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1 3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5l-9-4zm-1 15-4-4 1.4-1.4L11 13.2l5.6-5.6 1.4 1.4L11 16z"/></svg>
+                </span>
+                {{ config('app.name') }}
+            </a>
+            <nav class="site-nav" aria-label="Main navigation">
+                @foreach (['dashboard' => 'Overview', 'phishing.index' => 'Check links', 'password.index' => 'Passwords', 'login' => 'Login demo'] as $name => $label)
+                    <a href="{{ route($name) }}" @if (request()->routeIs($name) || ($name === 'phishing.index' && request()->routeIs('phishing.check'))) aria-current="page" @endif>{{ $label }}</a>
+                @endforeach
+            </nav>
+            @auth
+                <form method="POST" action="{{ route('logout') }}" class="logout-form">
+                    @csrf
+                    <button class="button button-secondary" type="submit">Log out</button>
+                </form>
+            @endauth
         </div>
-    </div>
-</nav>
+    </header>
 
-<main class="container my-4 flex-grow-1">
-    @if (session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
-    @yield('content')
-</main>
+    <main id="main" class="shell main-content">
+        @if (session('success'))
+            <p class="notice notice-success" role="status">{{ session('success') }}</p>
+        @endif
+        @yield('content')
+    </main>
 
-<footer class="py-3 text-center">
-    <small>&copy; {{ date('Y') }} {{ config('app.name') }} &middot; Educational project. Not professional-grade security.</small>
-</footer>
+    <footer class="site-footer">
+        <div class="shell footer-inner">
+            <span>© {{ date('Y') }} {{ config('app.name') }}</span>
+            <span>Built for cybersecurity education</span>
+        </div>
+    </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-@stack('scripts')
+    @stack('scripts')
 </body>
 </html>

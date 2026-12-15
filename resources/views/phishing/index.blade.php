@@ -1,47 +1,65 @@
 @extends('layouts.app')
-@section('title', 'Phishing URL Checker')
+@section('title', 'Link checker')
 
 @section('content')
-<h2 class="mb-3">Phishing URL Checker</h2>
+<header class="page-intro">
+    <span class="tool-icon icon-link" aria-hidden="true"></span>
+    <h1>Link checker</h1>
+    <p>Check a URL for visible warning signs before visiting it.</p>
+</header>
 
-<div class="alert alert-info">
-    This is a basic rule-based tool. It cannot detect every phishing site and cannot guarantee a URL is safe.
-    The URL is never visited or sent to any external service. Use fictional test URLs.
-</div>
+<div class="tool-layout">
+    <div class="panel-stack">
+        <section class="panel">
+            <form method="POST" action="{{ route('phishing.check') }}">
+                @csrf
+                <label for="url">URL to check</label>
+                <div class="field-row field-row-wrap">
+                    <input type="text" name="url" id="url" inputmode="url" autocomplete="off" spellcheck="false"
+                           placeholder="https://example.test/" value="{{ old('url', $result['url'] ?? '') }}"
+                           maxlength="2048" required @error('url') aria-invalid="true" aria-describedby="url-error" @enderror>
+                    <button class="button button-primary" type="submit">Check link <span aria-hidden="true">→</span></button>
+                </div>
+                @error('url')
+                    <p class="field-error" id="url-error" role="alert">{{ $message }}</p>
+                @enderror
+            </form>
+        </section>
 
-<div class="card shadow-sm mb-4">
-    <div class="card-body">
-        <form method="POST" action="{{ route('phishing.check') }}">
-            @csrf
-            <label for="url" class="form-label">Enter a URL</label>
-            <div class="input-group">
-                <input type="text" name="url" id="url"
-                       class="form-control @error('url') is-invalid @enderror"
-                       placeholder="http://secure-login.example.test/verify-account"
-                       value="{{ old('url') }}">
-                <button class="btn btn-primary">Analyse</button>
-                @error('url') <div class="invalid-feedback">{{ $message }}</div> @enderror
-            </div>
-        </form>
+        @if ($result)
+            <section class="panel result-panel" data-tone="{{ $result['class'] }}" aria-labelledby="result-title">
+                <h2 id="result-title">{{ $result['level'] }}</h2>
+                <p class="hostname"><strong>Destination hostname:</strong> <bdi dir="ltr">{{ $result['host'] }}</bdi></p>
+                <ul class="content-list">
+                    @foreach ($result['reasons'] as $reason)
+                        <li>{{ $reason }}</li>
+                    @endforeach
+                </ul>
+            </section>
+        @endif
     </div>
-</div>
 
-@if ($result)
-<div class="card shadow-sm border-{{ $result['class'] }}">
-    <div class="card-header bg-{{ $result['class'] }} {{ $result['class'] === 'warning' ? 'text-dark' : 'text-white' }}">
-        Result: <strong>{{ $result['level'] }}</strong> (score {{ $result['score'] }})
-    </div>
-    <div class="card-body">
-        <p class="text-break"><strong>URL:</strong> {{ $result['url'] }}</p>
-        <h6>Why this result?</h6>
-        <ul>
-            @foreach ($result['reasons'] as $r) <li>{{ $r }}</li> @endforeach
-        </ul>
-        <h6>Safety recommendations</h6>
-        <ul class="mb-0">
-            @foreach ($result['recommendations'] as $r) <li>{{ $r }}</li> @endforeach
-        </ul>
-    </div>
+    <aside class="panel support-panel">
+        @if ($result)
+            <h2>Before you open it</h2>
+            <ul class="content-list">
+                @foreach ($result['recommendations'] as $recommendation)
+                    <li>{{ $recommendation }}</li>
+                @endforeach
+            </ul>
+        @else
+            <h2>Try an example</h2>
+            <form class="sample-list" method="POST" action="{{ route('phishing.check') }}">
+                @csrf
+                <button class="sample-button" name="url" value="https://example.test/">
+                    <span>Ordinary URL</span><span aria-hidden="true">↗</span>
+                </button>
+                <button class="sample-button" name="url" value="http://192.0.2.1/verify-account">
+                    <span>URL with warning signs</span><span aria-hidden="true">↗</span>
+                </button>
+            </form>
+        @endif
+        <p class="support-note">The checker reads the URL text without opening it. It cannot verify the site or its redirects. Use fictional links without private tokens.</p>
+    </aside>
 </div>
-@endif
 @endsection

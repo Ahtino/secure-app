@@ -1,51 +1,49 @@
 @extends('layouts.app')
-@section('title', 'Dashboard')
+@section('title', 'Overview')
 
 @section('content')
-<div class="hero p-5 mb-4">
-    <h1 class="fw-bold">Welcome to {{ config('app.name') }}</h1>
-    <p class="lead mb-0">
-        A small educational web app that demonstrates how to spot phishing links,
-        create strong passwords, and protect logins from brute-force attacks.
-    </p>
-</div>
+<section class="hero">
+    <div class="hero-copy">
+        <h1>Build better<br> <span>security habits.</span></h1>
+        <p>Spot suspicious links, check password strength, and see how a login lockout works.</p>
+        <div class="hero-actions">
+            <a class="button button-hero" href="#tools">Explore the tools <span aria-hidden="true">↓</span></a>
+            <a class="button button-hero-link" href="{{ route('phishing.index') }}">Check a link <span aria-hidden="true">→</span></a>
+        </div>
+    </div>
+    <div class="hero-art" aria-hidden="true"></div>
+</section>
 
-<div class="row g-4 mb-4">
-    <div class="col-md-4">
-        <div class="card feature-card h-100 shadow-sm">
-            <div class="card-body">
-                <h5 class="card-title">Phishing URL Checker</h5>
-                <p class="card-text">Analyse a URL for suspicious characteristics before you visit it.</p>
-                <a href="{{ route('phishing.index') }}" class="btn btn-primary">Open</a>
-            </div>
-        </div>
+<section id="tools" class="dashboard-section" aria-labelledby="tools-title">
+    <h2 id="tools-title">Security tools</h2>
+    <div class="tool-grid">
+        <a class="tool-card" href="{{ route('phishing.index') }}">
+            <span class="tool-icon icon-link" aria-hidden="true"></span>
+            <h3>Link checker</h3>
+            <p>Inspect a URL for common phishing warning signs before you open it.</p>
+            <span class="tool-action">Check a link <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="tool-card" href="{{ route('password.index') }}">
+            <span class="tool-icon icon-key" aria-hidden="true"></span>
+            <h3>Password checker</h3>
+            <p>Test a sample password and see what makes it easier or harder to guess.</p>
+            <span class="tool-action">Test password strength <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="tool-card" href="{{ route('login') }}">
+            <span class="tool-icon icon-lock" aria-hidden="true"></span>
+            <h3>Login protection</h3>
+            <p>Try a demo account to see what happens after repeated failed attempts.</p>
+            <span class="tool-action">Open the demo <span aria-hidden="true">→</span></span>
+        </a>
     </div>
-    <div class="col-md-4">
-        <div class="card feature-card h-100 shadow-sm">
-            <div class="card-body">
-                <h5 class="card-title">Password Strength Checker</h5>
-                <p class="card-text">See instantly how strong a password is and how to improve it.</p>
-                <a href="{{ route('password.index') }}" class="btn btn-primary">Open</a>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card feature-card h-100 shadow-sm">
-            <div class="card-body">
-                <h5 class="card-title">Brute-Force Protection</h5>
-                <p class="card-text">Try a demo login that locks after 5 failed attempts.</p>
-                <a href="{{ route('login') }}" class="btn btn-primary">Open</a>
-            </div>
-        </div>
-    </div>
-</div>
+</section>
 
-<div class="card shadow-sm">
-    <div class="card-header bg-white fw-bold">Security Tips</div>
-    <ul class="list-group list-group-flush">
+<details class="tips-panel">
+    <summary>Everyday security tips</summary>
+    <ul class="content-list">
         @foreach ($tips as $tip)
-            <li class="list-group-item">{{ $tip }}</li>
+            <li>{{ $tip }}</li>
         @endforeach
     </ul>
-</div>
+</details>
 @endsection
