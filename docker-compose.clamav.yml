@@ -1,0 +1,19 @@
+services:
+  clamav:
+    image: clamav/clamav:stable
+    container_name: cybershield-clamav
+    restart: unless-stopped
+    ports:
+      # Bound to localhost only. Never expose ClamAV to the network.
+      - "127.0.0.1:3310:3310"
+    volumes:
+      - clamav_database:/var/lib/clamav
+    healthcheck:
+      test: ["CMD-SHELL", "clamdscan --ping 3"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 5m
+
+volumes:
+  clamav_database:

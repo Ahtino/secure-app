@@ -1,0 +1,103 @@
+/* CyberShield modules: extra styles that reuse the variables from security-tools.css */
+
+.result-panel[data-tone="success"] { border-inline-start-color: #59ceaa; }
+
+.pill {
+    display: inline-block;
+    padding: .15rem .65rem;
+    border-radius: 2rem;
+    background: #263053;
+    font-size: .82rem;
+    font-weight: 750;
+}
+.pill-danger { background: #4a1f30; color: #ffb5c0; }
+.pill-warning { background: #4a3a17; color: #f4cf86; }
+.pill-success { background: #174035; color: #8be6c6; }
+.pill-secondary { background: #263053; color: #c4cff0; }
+
+.score-track { overflow: hidden; height: .65rem; margin-block: .6rem 1rem; border-radius: 1rem; background: #263053; }
+.score-fill { height: 100%; border-radius: inherit; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem; margin-block-start: 1rem; }
+.stat-card { padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.stat-card span { display: block; color: var(--muted); font-size: .82rem; font-weight: 650; }
+.stat-card strong { font-size: 1.9rem; letter-spacing: -.04em; }
+.stat-note { margin-block-start: .7rem; color: var(--muted); font-size: .85rem; text-align: center; }
+
+.data-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.data-table th, .data-table td { padding: .55rem .6rem; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; overflow-wrap: anywhere; }
+.data-table th { color: var(--muted); font-size: .8rem; font-weight: 650; }
+.table-scroll { overflow-x: auto; }
+
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: .45rem 1rem; margin: 0; font-size: .92rem; }
+.facts dt { color: var(--muted); font-weight: 650; }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.facts code, .data-table code { font-family: ui-monospace, Consolas, monospace; font-size: .85em; color: #a8c1ff; }
+
+.notice-warning { background: #3b2f14; color: #f4cf86; }
+.notice-info { background: #14264f; color: #a8c1ff; }
+
+textarea {
+    width: 100%;
+    min-height: 9rem;
+    padding: .7rem .75rem;
+    border: 1px solid #46557e;
+    border-radius: .6rem;
+    background: #090f23;
+    color: var(--ink);
+    font: inherit;
+    resize: vertical;
+}
+textarea::placeholder { color: #9ba8c8; }
+input[type="file"] { padding: .5rem; }
+
+.chip-row { display: flex; flex-wrap: wrap; gap: .45rem; margin-block-start: .8rem; }
+.chip-row .sample-button { min-height: 2.4rem; font-size: .88rem; }
+.phrase { display: inline-block; margin: .15rem .25rem .15rem 0; padding: .1rem .55rem; border-radius: .4rem; background: #4a3a17; color: #f4cf86; font-size: .88rem; }
+
+.check-list { margin: .5rem 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .92rem; }
+.check-list li { display: flex; gap: .55rem; }
+.check-list li + li { margin-top: .3rem; }
+.check-ok { color: #59ceaa; }
+.check-bad { color: #e9b251; }
+
+/* Fake browser window used by the phishing demo and the Trojan file card */
+.fake-browser { overflow: hidden; border: 1px solid #46557e; border-radius: .8rem; background: #fff; color: #161b2e; }
+.fake-bar { padding: .55rem .8rem; background: #e6eaf4; color: #2b3350; font: .85rem ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+.fake-page { max-width: 24rem; margin: 0 auto; padding: 1.5rem 1.25rem 1.75rem; }
+.fake-brand { color: #0b5ed7; font-size: 1.5rem; font-weight: 800; text-align: center; }
+.fake-alert { margin: .9rem 0; padding: .55rem .7rem; border-radius: .4rem; background: #fde4e7; color: #8a1c2b; font-size: .88rem; }
+.fake-page label { color: #161b2e; }
+.fake-page input { border-color: #aeb8d3; background: #fff; color: #161b2e; }
+.flagged [data-flag] { outline: 2px solid #e4465c; outline-offset: 2px; }
+
+.toggle-row { display: flex; align-items: center; gap: .6rem; margin-block-start: .9rem; }
+.toggle-row input { width: auto; min-height: 0; }
+.toggle-row label { margin: 0; }
+
+.file-card { display: flex; align-items: center; gap: 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: .8rem; background: #090f23; }
+.file-card .file-name { overflow-wrap: anywhere; font-weight: 750; }
+
+dialog.warn-dialog { width: min(100% - 2rem, 30rem); padding: 1.4rem; border: 1px solid #f07f8c; border-radius: var(--radius); background: var(--surface); color: var(--ink); }
+dialog.warn-dialog::backdrop { background: #02040dcc; }
+dialog.warn-dialog h2 { color: #ffb5c0; }
+
+.topic { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.topic + .topic { margin-block-start: .7rem; }
+.topic summary { padding: 1rem 1.2rem; border-radius: var(--radius); cursor: pointer; font-weight: 700; }
+.topic summary:hover { background: #141e3e; }
+.topic-body { padding: 0 1.2rem 1.2rem; color: var(--muted); }
+.topic-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.topic-body h3 { margin-block: .8rem .2rem; color: var(--ink); font-size: 1rem; }
+
+.spinner { display: inline-block; width: 1rem; height: 1rem; border: 2px solid #ffffff55; border-top-color: #fff; border-radius: 50%; animation: cs-spin .7s linear infinite; }
+@keyframes cs-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 720px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .topic-columns { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .spinner { animation: none; }
+}

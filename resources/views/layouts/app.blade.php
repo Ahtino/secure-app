@@ -6,6 +6,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Dashboard') | {{ config('app.name') }}</title>
     <link href="{{ asset('security-tools.css') }}" rel="stylesheet">
+    <link href="{{ asset('cybershield-modules.css') }}" rel="stylesheet">
+    <script src="{{ asset('cybershield-modules.js') }}" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -18,8 +20,20 @@
                 {{ config('app.name') }}
             </a>
             <nav class="site-nav" aria-label="Main navigation">
-                @foreach (['dashboard' => 'Overview', 'phishing.index' => 'Check links', 'password.index' => 'Passwords', 'login' => 'Login demo'] as $name => $label)
-                    <a href="{{ route($name) }}" @if (request()->routeIs($name) || ($name === 'phishing.index' && request()->routeIs('phishing.check'))) aria-current="page" @endif>{{ $label }}</a>
+                @foreach ([
+                    'dashboard' => ['Overview', 'dashboard'],
+                    'guide' => ['Guide', 'guide'],
+                    'phishing.index' => ['Check links', 'phishing.*'],
+                    'files.index' => ['Files', 'files.*'],
+                    'password.index' => ['Passwords', 'password.*'],
+                    'login' => ['Login demo', 'login*'],
+                    'messages.index' => ['Messages', 'messages.*'],
+                    'qr.index' => ['QR codes', 'qr.*'],
+                    'malware.index' => ['Malware', 'malware.*'],
+                    'awareness.index' => ['Learn', 'awareness.*'],
+                    'about' => ['About', 'about'],
+                ] as $name => [$label, $pattern])
+                    <a href="{{ route($name) }}" @if (request()->routeIs($pattern)) aria-current="page" @endif>{{ $label }}</a>
                 @endforeach
             </nav>
             @auth

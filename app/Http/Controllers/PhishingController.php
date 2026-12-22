@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ScanHistory;
 use App\Services\PhishingAnalyzer;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -30,6 +31,14 @@ class PhishingController extends Controller
         if ($result === null) {
             throw ValidationException::withMessages(['url' => self::INVALID_URL]);
         }
+
+        ScanHistory::record(
+            'url',
+            $result['url'],
+            ScanHistory::levelFromTone($result['class']),
+            min(100, $result['score'] * 10),
+            ['reasons' => count($result['reasons'])]
+        );
 
         return view('phishing.index', ['result' => $result]);
     }

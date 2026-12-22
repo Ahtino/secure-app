@@ -59,6 +59,10 @@
                 </button>
             </form>
         @endif
+        <p class="support-note">
+            <a href="{{ route('phishing.demo') }}">See how a fake login page tricks people</a>
+            (local simulation, nothing is collected).
+        </p>
         <p class="support-note">The checker reads the URL text without opening it. It cannot verify the site or its redirects. Use fictional links without private tokens.</p>
     </aside>
 </div>

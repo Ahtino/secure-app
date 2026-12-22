@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ScanHistory;
+
 class DashboardController extends Controller
 {
     public function index()
@@ -14,6 +16,15 @@ class DashboardController extends Controller
             'Check the domain name carefully: paypa1.com is not paypal.com.',
         ];
 
-        return view('dashboard', compact('tips'));
+        $stats = [
+            'urls' => ScanHistory::where('scan_type', 'url')->count(),
+            'files' => ScanHistory::where('scan_type', 'file')->count(),
+            'messages' => ScanHistory::where('scan_type', 'message')->count(),
+            'qr' => ScanHistory::where('scan_type', 'qr')->count(),
+            'flagged' => ScanHistory::whereIn('risk_level', ['medium', 'high'])->count(),
+        ];
+        $recent = ScanHistory::latest('id')->take(10)->get();
+
+        return view('dashboard', compact('tips', 'stats', 'recent'));
     }
 }

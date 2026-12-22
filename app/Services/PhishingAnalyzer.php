@@ -9,7 +9,7 @@ class PhishingAnalyzer
     private array $shorteners = ['bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly', 'is.gd', 'buff.ly', 'cutt.ly', 'rb.gy'];
 
     /**
-     * @return array{url: string, host: string, level: string, class: string, reasons: list<string>, recommendations: list<string>}|null
+     * @return array{url: string, host: string, score: int, level: string, class: string, reasons: list<string>, recommendations: list<string>}|null
      */
     public function analyze(string $url): ?array
     {
@@ -77,6 +77,7 @@ class PhishingAnalyzer
         return [
             'url' => $url,
             'host' => $host,
+            'score' => $score,
             'level' => $level,
             'class' => $class,
             'reasons' => $reasons ?: ['The URL text did not match any of the warning rules.'],
